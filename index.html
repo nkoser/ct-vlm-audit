@@ -11,241 +11,282 @@
 <meta property="og:image" content="https://nkoser.github.io/ct-vlm-audit/static/fig-examples.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<link rel="preload" href="static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/fonts/sourcesans3-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
+<div class="wrap">
 
-<header class="hero wrap">
-  <h1>Do 3D CT Vision-language Models See the Nodule?</h1>
-  <p class="subtitle">Paired Finding Insertion as a Label-free Audit</p>
-
-  <div class="byline">
-    <div>
-      <p class="authors">
-        <span>Niklas Koser<sup>1†</sup></span>
-        <span>Tristan Kirscher<sup>2,3†</sup></span>
-        <span>Marten Finck<sup>1</sup></span>
-        <span>Sören Pirk<sup>1</sup></span>
-      </p>
-      <p class="affil">
-        <sup>1</sup>Visual Computing and Artificial Intelligence, Kiel University<br>
-        <sup>2</sup>ICube Laboratory, CNRS UMR 7357, University of Strasbourg<br>
-        <sup>3</sup>CLCC Institut-Strauss, Strasbourg
-      </p>
-      <p class="equal"><sup>†</sup>Niklas Koser and Tristan Kirscher contributed equally.</p>
-    </div>
-    <div class="hero-side">
-      <p class="venue">German Conference on Medical Image Computing (BVM) 2027</p>
-      <nav class="links" aria-label="Resources">
-        <a class="primary" href="static/paper.pdf">Paper</a>
-        <!-- <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a> -->
-        <!-- <a href="https://github.com/nkoser/BVM2027">Code</a> -->
-        <a href="#bibtex">BibTeX</a>
-      </nav>
-    </div>
-  </div>
+<header class="top">
+  <a class="mark" href="#top">ct-vlm-audit</a>
+  <nav aria-label="Sections">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Paired audit</a>
+    <a href="#nodules">Nodules</a>
+    <a href="#findings">All findings</a>
+    <a href="#removal">Removal</a>
+    <a href="#practice">In practice</a>
+    <a href="#cite">Cite</a>
+  </nav>
 </header>
 
-<main class="wrap">
+<main id="top">
+<div class="hero">
+  <h1>
+    <span class="t-main"><span class="lt">Do</span> 3D CT Vision-language Models <span class="lt">See the</span> <span class="reg" data-text="Nodule?">Nodule?</span></span>
+    <span class="t-sub">Paired Finding Insertion as a Label-free Audit</span>
+  </h1>
 
-  <section class="viewer" id="examples" aria-labelledby="examples-title">
-    <div class="cmp" id="cmp">
-      <div class="cmp-stage">
-        <img class="cmp-a" src="static/viewer/nodule-clean.webp" width="720" height="720" alt="Clean CT, axial crop of the left lung." draggable="false">
-        <img class="cmp-b" src="static/viewer/nodule-ins.webp" width="720" height="720" alt="12 mm nodule, axial crop of the left lung." draggable="false">
-        <input class="cmp-range" type="range" min="0" max="100" step="2" value="38" aria-label="Position of the comparison handle">
-        <div class="cmp-divider"><span class="cmp-knob"></span></div>
-        <span class="cmp-tag cmp-tag-a">Clean</span>
-        <span class="cmp-tag cmp-tag-b">12 mm nodule</span>
+  <div class="hero-grid">
+    <div class="lede">
+      <p class="big">Benchmarks for 3D CT vision-language models measure agreement with radiology reports. We insert findings of controlled size and attenuation into public chest CTs and ask seven public models the same question about each modified CT, its original and a sham edit. Does the answer respond to the finding itself?</p>
+      <div class="byline">
+        <p class="authors">
+          <span>Niklas Koser<sup>1†</sup></span>
+          <span>Tristan Kirscher<sup>2,3†</sup></span>
+          <span>Marten Finck<sup>1</sup></span>
+          <span>Sören Pirk<sup>1</sup></span>
+        </p>
+        <p class="affil">
+          <sup>1</sup>Visual Computing and Artificial Intelligence, Kiel University<br>
+          <sup>2</sup>ICube Laboratory, CNRS UMR 7357, University of Strasbourg<br>
+          <sup>3</sup>CLCC Institut-Strauss, Strasbourg
+        </p>
+        <p class="equal"><sup>†</sup>Niklas Koser and Tristan Kirscher contributed equally.</p>
+        <span class="mono venue">German Conference on Medical Image Computing (BVM) 2027</span>
       </div>
-
-      <div class="cmp-side">
-        <h2 id="examples-title">Clean, inserted, sham</h2>
-        <p>Drag the handle to compare the unmodified CT with an inserted finding or with its sham edit. All images show the same patient.</p>
-
-        <div class="field">
-          <div class="field-label" id="lab-finding">Finding</div>
-          <div class="seg" role="radiogroup" aria-labelledby="lab-finding">
-            <label><input type="radio" name="finding" value="nodule" checked><span>Nodule</span></label>
-            <label><input type="radio" name="finding" value="effusion"><span>Effusion</span></label>
-            <label><input type="radio" name="finding" value="ptx"><span>Pneumothorax</span></label>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field-label" id="lab-side">Compare the clean CT with</div>
-          <div class="seg" role="radiogroup" aria-labelledby="lab-side">
-            <label><input type="radio" name="side" value="ins" checked><span>Inserted finding</span></label>
-            <label><input type="radio" name="side" value="sham"><span>Sham</span></label>
-          </div>
-        </div>
-        <div class="field">
-          <label class="switch"><input type="checkbox" name="diff"><i></i>Show the difference to the clean CT</label>
-        </div>
-
-        <p class="cmp-desc" aria-live="polite">A solid 12 mm nodule (+20 HU) inserted into the left lung, blurred with a point spread function and overlaid with noise that matches the surrounding lung.</p>
-        <p class="cmp-meta">Lung window, W 1500 / L −600</p>
+      <div class="links">
+        <a class="btn" href="static/paper.pdf">Paper <small>PDF</small></a>
+        <!-- <a class="btn alt" href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a> -->
+        <!-- <a class="btn alt" href="https://github.com/nkoser/BVM2027">Code</a> -->
+        <a class="btn alt" href="#cite">BibTeX</a>
       </div>
     </div>
-  </section>
 
-  <section class="row" id="abstract">
-    <h2>Abstract</h2>
-    <div class="body">
-      <p class="lead">
-        Benchmarks for 3D CT Vision-language Models (VLMs) assess agreement with radiology reports, but not whether the answer responds to the finding itself, which requires controlled image manipulation.
-        We therefore insert lung nodules (our main focus), plus pleural effusions and pneumothoraces of controlled size and attenuation into public chest CTs.
-        For seven public VLMs, we ask whether the finding is present in each modified CT, its original, and a sham edit that adds only noise to the same region, and use the log-odds of yes versus no as presence score.
-        MedGemma&nbsp;1.5 and the general-purpose Qwen3-VL assigned a higher presence score to more than 90&nbsp;% of CTs with an inserted 20&nbsp;mm nodule than to the same CT without it, but separated CTs with and without such a nodule with AUCs of only 0.72 and 0.76.
-        This score increase was small relative to the score variation between patients.
-        Four models, including CT-CHAT, responded no more to inserted nodules than to shams.
-        Nodules remained detectable in their preprocessed inputs, and transplanted real nodules evoked no consistent response either.
-        However, CT-CHAT achieved an AUC of 0.72 on real nodules from CT-RATE, its training dataset, and removing these nodules from the scans did not decrease its AUC.
-        Real AUCs on annotated LIDC-IDRI nodules and CT-RATE effusions were rank-correlated with synthetic AUCs across 14 model–finding pairs (Spearman <span class="var">ρ</span>&nbsp;=&nbsp;0.79 pooled, 0.57 within findings).
-        Report-based benchmarks can thus credit detection that a paired audit does not support.
-      </p>
-    </div>
-  </section>
-
-  <section class="row" id="method">
-    <h2>Paired audit</h2>
-    <div class="body">
-      <p>
-        A model answers the same question for a CT before and after a single controlled change, so the patient stays constant within each comparison.
-        The presence score <span class="var">s</span> is the log-odds of “yes” against “no” at the first answer token, e.g. for
-        “Is there a lung nodule in this chest CT? Answer with yes or no.”
-        A sham edit adds only the insertion noise to the same region.
-      </p>
-
-      <div class="grid3 trio" role="img" aria-label="The same lung crop three times: clean, with an inserted nodule, and with a sham edit that is visually indistinguishable from the clean crop. The nodule score is compared with the clean score and with the sham score.">
-        <figure><img src="static/viewer/zoom-clean.webp" width="720" height="720" alt="" loading="lazy"><figcaption><b>Clean CT</b><span><span class="var">s</span><sub>clean</sub></span></figcaption></figure>
-        <figure><img src="static/viewer/zoom-ins.webp" width="720" height="720" alt="" loading="lazy"><figcaption><b>Inserted nodule</b><span><span class="var">s</span><sub>lesion</sub></span></figcaption></figure>
-        <figure><img src="static/viewer/zoom-sham.webp" width="720" height="720" alt="" loading="lazy"><figcaption><b>Sham</b><span><span class="var">s</span><sub>sham</sub></span></figcaption></figure>
+    <figure class="hero-fig" id="cmp">
+      <div class="viewer">
+        <div class="stage cmp-stage">
+          <img class="cmp-a" src="static/viewer/nodule-clean.webp" width="960" height="720" alt="Clean CT, axial section of the left lung." draggable="false">
+          <img class="cmp-b" src="static/viewer/nodule-ins.webp" width="960" height="720" alt="12 mm nodule, axial section of the left lung." draggable="false">
+          <input class="cmp-range sr" type="range" min="0" max="100" step="2" value="34" aria-label="Position of the dividing line">
+          <span class="tag l cmp-tag-a">Clean CT</span>
+          <span class="tag r cmp-tag-b">12 mm nodule</span>
+          <div class="split cmp-divider"></div>
+          <div class="bar cmp-bar">20 mm</div>
+        </div>
+        <div class="controls">
+          <div class="ctl" role="radiogroup" aria-labelledby="lab-finding">
+            <span class="lab" id="lab-finding">Finding</span>
+            <label class="pick"><input type="radio" name="finding" value="nodule" checked><span>Nodule</span></label>
+            <label class="pick"><input type="radio" name="finding" value="effusion"><span>Effusion</span></label>
+            <label class="pick"><input type="radio" name="finding" value="ptx"><span>Pneumothorax</span></label>
+          </div>
+          <div class="ctl" role="radiogroup" aria-labelledby="lab-side">
+            <span class="lab" id="lab-side">Right</span>
+            <label class="pick"><input type="radio" name="side" value="ins" checked><span>Inserted finding</span></label>
+            <label class="pick"><input type="radio" name="side" value="sham"><span>Sham</span></label>
+            <label class="pick gapl"><input type="checkbox" name="diff"><span>Difference to the clean CT</span></label>
+          </div>
+          <div class="ctl">
+            <span class="lab">Window</span>
+            <output class="cmp-meta">Lung window, W 1500 / L −600</output>
+          </div>
+        </div>
       </div>
-      <div class="grid3 brackets" aria-hidden="true">
+      <figcaption class="figcap"><span class="cmp-desc" aria-live="polite">A solid 12 mm nodule (+20 HU) inserted into the left lung, blurred with a point spread function and overlaid with noise that matches the surrounding lung.</span> Drag the line to compare with the clean CT. All images show the same patient.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="fact"><b>94&thinsp;% <span>at&nbsp;AUC&nbsp;0.72</span></b><p>MedGemma&nbsp;1.5 raised its presence score for 94&nbsp;% of the inserted 20&nbsp;mm nodules, but separated CTs with and without such a nodule with an AUC of only 0.72.</p></div>
+  <div class="fact"><b>4 <span>of&nbsp;7&nbsp;models</span></b><p>responded no more to inserted nodules than to shams, among them CT-CHAT. Transplanted real nodules evoked no consistent response either.</p></div>
+  <div class="fact"><b>0.71 <span>from&nbsp;0.71</span></b><p>AUC of CT-CHAT on real nodules from CT-RATE, its training dataset, after these nodules were removed from the scans.</p></div>
+</div>
+
+<section class="block" id="abstract">
+  <div class="rail"><h2>Abstract</h2><span class="mono">BVM 2027</span></div>
+  <div class="body">
+    <p class="intro">
+      Benchmarks for 3D CT Vision-language Models (VLMs) assess agreement with radiology reports, but not whether the answer responds to the finding itself, which requires controlled image manipulation.
+      We therefore insert lung nodules (our main focus), plus pleural effusions and pneumothoraces of controlled size and attenuation into public chest CTs.
+    </p>
+    <p>
+      For seven public VLMs, we ask whether the finding is present in each modified CT, its original, and a sham edit that adds only noise to the same region, and use the log-odds of yes versus no as presence score.
+      MedGemma&nbsp;1.5 and the general-purpose Qwen3-VL assigned a higher presence score to more than 90&nbsp;% of CTs with an inserted 20&nbsp;mm nodule than to the same CT without it, but separated CTs with and without such a nodule with AUCs of only 0.72 and 0.76.
+      This score increase was small relative to the score variation between patients.
+      Four models, including CT-CHAT, responded no more to inserted nodules than to shams.
+      Nodules remained detectable in their preprocessed inputs, and transplanted real nodules evoked no consistent response either.
+    </p>
+    <p>
+      However, CT-CHAT achieved an AUC of 0.72 on real nodules from CT-RATE, its training dataset, and removing these nodules from the scans did not decrease its AUC.
+      Real AUCs on annotated LIDC-IDRI nodules and CT-RATE effusions were rank-correlated with synthetic AUCs across 14 model–finding pairs (Spearman <span class="var">ρ</span>&nbsp;=&nbsp;0.79 pooled, 0.57 within findings).
+      Report-based benchmarks can thus credit detection that a paired audit does not support.
+    </p>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="rail"><h2>Paired audit</h2><span class="mono">clean · lesion · sham</span></div>
+  <div class="body">
+    <p class="intro">
+      A model answers the same question for a CT before and after a single controlled change, so the patient stays constant within each comparison.
+    </p>
+    <p>
+      The presence score <span class="var">s</span> is the log-odds of “yes” against “no” at the first answer token, e.g. for
+      “Is there a lung nodule in this chest CT? Answer with yes or no.”
+      A sham edit adds only the insertion noise to the same region.
+    </p>
+
+    <div>
+      <div class="pipe" role="img" aria-label="The same lung crop three times: clean, with an inserted nodule, and with a sham edit that is visually indistinguishable from the clean crop. The nodule score is compared with the clean score and with the sham score.">
+        <figure><img src="static/viewer/zoom-clean.webp" width="720" height="720" alt="" loading="lazy"><figcaption><span class="mono"><span class="var">s</span><sub>clean</sub></span>Clean CT</figcaption></figure>
+        <figure><img src="static/viewer/zoom-ins.webp" width="720" height="720" alt="" loading="lazy"><figcaption><span class="mono"><span class="var">s</span><sub>lesion</sub></span>Inserted 12&nbsp;mm nodule</figcaption></figure>
+        <figure><img src="static/viewer/zoom-sham.webp" width="720" height="720" alt="" loading="lazy"><figcaption><span class="mono"><span class="var">s</span><sub>sham</sub></span>Sham, noise only</figcaption></figure>
+      </div>
+      <div class="pipe brackets" aria-hidden="true">
         <div class="brk b1"><span>Δ<span class="var">s</span> = <span class="var">s</span><sub>lesion</sub> − <span class="var">s</span><sub>clean</sub></span></div>
         <div class="brk b2"><span>lesion above sham?</span></div>
         <div></div>
       </div>
+    </div>
 
-      <div class="grid3 defs">
-        <div><strong>Paired response <span class="var">P</span></strong>Share of backgrounds in which the inserted finding raises the score (Δ<span class="var">s</span>&nbsp;&gt;&nbsp;0).</div>
-        <div><strong>Sham control</strong>A response counts as finding-specific only if the lesion also scores higher than its sham.</div>
-        <div><strong>AUC</strong>Separation of CTs with and without the finding across patients.</div>
+    <div class="parts">
+      <div><h3>Paired response <span class="var">P</span></h3><p>Share of backgrounds in which the inserted finding raises the score (Δ<span class="var">s</span>&nbsp;&gt;&nbsp;0).</p></div>
+      <div><h3>Sham control</h3><p>A response counts as finding-specific only if the lesion also scores higher than its sham.</p></div>
+      <div><h3>AUC</h3><p>Separation of CTs with and without the finding across patients.</p></div>
+    </div>
+
+    <p>
+      With mean shift <span class="var">μ</span> and between-patient standard deviation <span class="var">σ</span> of the clean scores,
+      <span class="eq">AUC ≈ Φ( <span class="var">μ</span> / (<span class="var">σ</span>√2) )</span>
+      so a small but uniform shift yields a high <span class="var">P</span> together with a low AUC.
+    </p>
+    <p>
+      Synthetic nodules, effusions and pneumothoraces are inserted into 55 TotalSegmentator CTs.
+      For validation, 30 real LIDC-IDRI nodules are transplanted into the same CTs, and nodules are removed from real LIDC-IDRI and CT-RATE scans.
+    </p>
+  </div>
+</section>
+
+<section class="block" id="nodules">
+  <div class="rail"><h2>Nodules</h2><span class="mono">7 models · 3–30 mm</span></div>
+  <div class="body">
+    <p class="intro">
+      Both M3D-LaMed variants, Med3DVLM and CT-CHAT showed no consistent response at any diameter or attenuation.
+      NV-Reason-CT responded from 5&nbsp;mm on.
+    </p>
+    <p>
+      MedGemma&nbsp;1.5 and Qwen3-VL raised their score for 94 and 91&nbsp;% of the 20&nbsp;mm nodules, with AUCs of 0.72 and 0.76.
+    </p>
+    <div class="panel" id="chart-nodules">
+      <div>
+        <h3>Paired response and AUC over nodule diameter</h3>
+        <p class="sub">One panel per model. Paired response <span class="var">P</span> with its 95&nbsp;% Wilson interval and the observed AUC. Hover or use the arrow keys to read values.</p>
       </div>
-
-      <p class="after-defs">
-        With mean shift <span class="var">μ</span> and between-patient standard deviation <span class="var">σ</span> of the clean scores,
-      </p>
-      <div class="eq">AUC ≈ Φ( <span class="var">μ</span> / (<span class="var">σ</span>√2) )</div>
-      <p>
-        so a small but uniform shift yields a high <span class="var">P</span> together with a low AUC.
-      </p>
-      <p>
-        Synthetic nodules, effusions and pneumothoraces are inserted into 55 TotalSegmentator CTs.
-        For validation, 30 real LIDC-IDRI nodules are transplanted into the same CTs, and nodules are removed from real LIDC-IDRI and CT-RATE scans.
-      </p>
+      <div class="ctl js-only" role="radiogroup" aria-label="Nodule attenuation">
+        <label class="pick"><input type="radio" name="att" value="solid" checked><span>Solid, +20 HU</span></label>
+        <label class="pick"><input type="radio" name="att" value="ggo_faint"><span>Faint ground glass, −700 HU</span></label>
+      </div>
+      <div class="legend-host js-only"></div>
+      <div class="sm-grid js-only"></div>
+      <div class="axis-host js-only"></div>
+      <noscript><img src="static/fig-nodules.svg" width="663" height="208" style="background:#fff;border-radius:8px" alt="Seven line-plot panels of paired response and AUC versus nodule diameter, one per model."></noscript>
+      <details class="values js-only"><summary>Show the values as a table</summary><div class="scroll table-host"></div></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="row" id="results">
-    <h2>Results</h2>
-    <div class="body">
-
-      <h3>Nodules</h3>
-      <p>
-        Both M3D-LaMed variants, Med3DVLM and CT-CHAT showed no consistent response at any diameter or attenuation.
-        NV-Reason-CT responded from 5&nbsp;mm on.
-        MedGemma&nbsp;1.5 and Qwen3-VL raised their score for 94 and 91&nbsp;% of the 20&nbsp;mm nodules, with AUCs of 0.72 and 0.76.
-      </p>
-      <figure class="chart" id="chart-nodules">
-        <div class="chart-head js-only">
-          <div class="legend-host"></div>
-          <div class="seg" role="radiogroup" aria-label="Nodule attenuation">
-            <label><input type="radio" name="att" value="solid" checked><span>Solid, +20 HU</span></label>
-            <label><input type="radio" name="att" value="ggo_faint"><span>Faint ground glass, −700 HU</span></label>
-          </div>
-        </div>
-        <div class="panels js-only"></div>
-        <div class="axis-host js-only"></div>
-        <noscript><img src="static/fig-nodules.svg" width="663" height="208" style="background:#fff;border-radius:8px" alt="Seven line-plot panels of paired response and AUC versus nodule diameter, one per model."></noscript>
-        <figcaption>Paired response <span class="var">P</span> and observed AUC over nodule diameter for each model. Hover or use the arrow keys to read values.</figcaption>
-        <details class="data js-only"><summary>Show data</summary><div class="tablewrap table-host"></div></details>
-      </figure>
-
-      <h3>All findings</h3>
-      <p>
-        Transplanted real nodules reproduced the division between responding and non-responding models.
-        All models scored effusions higher than their shams.
-        For pneumothoraces, the sham alone changed the scores of four models, and only NV-Reason-CT and Qwen3-VL exceeded it at every size.
-      </p>
-      <figure class="chart" id="chart-findings">
-        <div class="chart-head js-only"><div class="legend-host"></div></div>
-        <div class="scroll js-only" tabindex="-1"><div class="plot"></div></div>
-        <noscript><img src="static/fig-summary.svg" width="693" height="178" style="background:#fff;border-radius:8px" alt="Five dumbbell panels with paired response, AUC and sham response per model."></noscript>
-        <figcaption>Paired response <span class="var">P</span>, AUC and the sham’s <span class="var">P</span> for 20&nbsp;mm solid nodules, transplanted LIDC-IDRI nodules, 400&nbsp;ml effusions and 10&nbsp;% pneumothoraces, and the AUC on real data.</figcaption>
-        <details class="data js-only"><summary>Show data</summary><div class="tablewrap table-host"></div></details>
-      </figure>
-
-      <h3>Nodule removal</h3>
-      <p>
-        CT-CHAT reached an AUC of 0.72 on real nodules from its training dataset CT-RATE, although it had not responded to any inserted nodule.
-        Removing the nodules changed neither its scores nor its AUC, whereas the AUCs of NV-Reason-CT and MedGemma&nbsp;1.5 dropped.
-      </p>
-      <figure>
-        <div class="tablewrap" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th rowspan="2">Model</th>
-                <th colspan="2" class="group">Smallest nodule</th>
-                <th rowspan="2">Transplants</th>
-                <th rowspan="2">Smallest<br>effusion</th>
-                <th rowspan="2">PTX<br>sizes</th>
-                <th colspan="2" class="group">AUC before → after removal</th>
-              </tr>
-              <tr>
-                <th>solid</th><th>faint</th>
-                <th>CT-RATE</th><th>LIDC-IDRI</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>M3D-LaMed</td><td class="none">–</td><td class="none">–</td><td>1/30</td><td>400 ml</td><td>1/4</td><td>0.57 → 0.56</td><td>0.44 → 0.43</td></tr>
-              <tr><td>M3D-LaMed L2</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>400 ml</td><td>0/4</td><td>0.48 → 0.49</td><td>0.56 → 0.57</td></tr>
-              <tr><td>Med3DVLM</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>150 ml</td><td>3/4</td><td>0.56 → 0.56</td><td>0.57 → 0.56</td></tr>
-              <tr><td>CT-CHAT</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>50 ml</td><td>0/4</td><td>0.71 → 0.71</td><td>0.65 → 0.65</td></tr>
-              <tr><td>NV-Reason-CT</td><td>5 mm</td><td class="none">–</td><td>27/30</td><td>50 ml</td><td>4/4</td><td>0.93 → 0.82</td><td>0.88 → 0.60</td></tr>
-              <tr><td>MedGemma 1.5</td><td>12 mm</td><td class="none">–</td><td>17/30</td><td>50 ml</td><td>0/4</td><td>0.76 → 0.70</td><td>0.71 → 0.60</td></tr>
-              <tr><td>Qwen3-VL</td><td>12 mm</td><td>20 mm</td><td>14/30</td><td>400 ml</td><td>4/4</td><td>0.56 → 0.56</td><td>0.59 → 0.51</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption>
-          Finding-specific responses, i.e. responses consistently above both the clean CT and the sham.
-          Smallest synthetic nodule (solid at +20&nbsp;HU, faint ground glass at −700&nbsp;HU) and smallest effusion with such a response (– none up to 30&nbsp;mm); faint ground glass was compared with the clean CT only.
-          Responsive transplanted nodules (of 30) and pneumothorax sizes (of 4).
-          AUC of real positive against negative scans before → after nodule removal.
-        </figcaption>
-      </figure>
+<section class="block" id="findings">
+  <div class="rail"><h2>All findings</h2><span class="mono">synthetic · transplanted · real</span></div>
+  <div class="body">
+    <p class="intro">
+      Transplanted real nodules reproduced the division between responding and non-responding models.
+      All models scored effusions higher than their shams.
+    </p>
+    <p>
+      For pneumothoraces, the sham alone changed the scores of four models, and only NV-Reason-CT and Qwen3-VL exceeded it at every size.
+    </p>
+    <div class="panel" id="chart-findings">
+      <div>
+        <h3>Paired response, AUC and sham response per model</h3>
+        <p class="sub">20&nbsp;mm solid nodules, transplanted LIDC-IDRI nodules, 400&nbsp;ml effusions and 10&nbsp;% pneumothoraces, and the AUC on real data.</p>
+      </div>
+      <div class="legend-host js-only"></div>
+      <div class="xscroll js-only" tabindex="-1"><div class="plot"></div></div>
+      <noscript><img src="static/fig-summary.svg" width="693" height="178" style="background:#fff;border-radius:8px" alt="Five dumbbell panels with paired response, AUC and sham response per model."></noscript>
+      <details class="values js-only"><summary>Show the values as a table</summary><div class="scroll table-host"></div></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="row" id="recommendations">
-    <h2>Recommendations</h2>
-    <div class="body">
-      <ol class="grid3 recs">
-        <li><strong>Compare with a sham</strong>The pneumothorax sham alone changed the scores of four models.</li>
-        <li><strong>Validate the readout</strong>The first answer token was biased, and one model mirrored the sides.</li>
-        <li><strong>Report the magnitude</strong><span class="var">P</span> alone can overstate patient separation; add <span class="var">μ</span>/<span class="var">σ</span>.</li>
-      </ol>
+<section class="block" id="removal">
+  <div class="rail"><h2>Removal</h2><span class="mono">CT-RATE · LIDC-IDRI</span></div>
+  <div class="body">
+    <p class="intro">
+      CT-CHAT reached an AUC of 0.72 on real nodules from its training dataset CT-RATE, although it had not responded to any inserted nodule.
+    </p>
+    <p>
+      Removing the nodules changed neither its scores nor its AUC, whereas the AUCs of NV-Reason-CT and MedGemma&nbsp;1.5 dropped.
+    </p>
+    <div class="panel">
+      <div>
+        <h3>Finding-specific responses and AUC before and after nodule removal</h3>
+        <p class="sub">A response is finding-specific if it is consistently above both the clean CT and the sham.</p>
+      </div>
+      <div class="tablewrap" tabindex="0">
+        <table class="main">
+          <thead>
+            <tr class="groups">
+              <th></th>
+              <th colspan="2">Smallest nodule</th>
+              <th></th><th></th><th></th>
+              <th colspan="2" class="pos-col">AUC before → after removal</th>
+            </tr>
+            <tr>
+              <th>Model</th>
+              <th>Solid</th><th>Faint</th>
+              <th>Transplants</th>
+              <th>Smallest effusion</th>
+              <th>PTX sizes</th>
+              <th class="pos-col">CT-RATE</th><th>LIDC-IDRI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>M3D-LaMed</td><td class="none">–</td><td class="none">–</td><td>1/30</td><td>400 ml</td><td>1/4</td><td class="pos-col">0.57 → 0.56</td><td>0.44 → 0.43</td></tr>
+            <tr><td>M3D-LaMed L2</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>400 ml</td><td>0/4</td><td class="pos-col">0.48 → 0.49</td><td>0.56 → 0.57</td></tr>
+            <tr><td>Med3DVLM</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>150 ml</td><td>3/4</td><td class="pos-col">0.56 → 0.56</td><td>0.57 → 0.56</td></tr>
+            <tr><td>CT-CHAT</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>50 ml</td><td>0/4</td><td class="pos-col">0.71 → 0.71</td><td>0.65 → 0.65</td></tr>
+            <tr class="sep"><td>NV-Reason-CT</td><td>5 mm</td><td class="none">–</td><td>27/30</td><td>50 ml</td><td>4/4</td><td class="pos-col">0.93 → 0.82</td><td>0.88 → 0.60</td></tr>
+            <tr><td>MedGemma 1.5</td><td>12 mm</td><td class="none">–</td><td>17/30</td><td>50 ml</td><td>0/4</td><td class="pos-col">0.76 → 0.70</td><td>0.71 → 0.60</td></tr>
+            <tr><td>Qwen3-VL</td><td>12 mm</td><td>20 mm</td><td>14/30</td><td>400 ml</td><td>4/4</td><td class="pos-col">0.56 → 0.56</td><td>0.59 → 0.51</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </section>
+    <p class="figcap">
+      Smallest synthetic nodule (solid at +20&nbsp;HU, faint ground glass at −700&nbsp;HU) and smallest effusion with a finding-specific response (– none up to 30&nbsp;mm); faint ground glass was compared with the clean CT only.
+      Responsive transplanted nodules (of 30) and pneumothorax sizes (of 4).
+      AUC of real positive against negative scans before → after nodule removal.
+    </p>
+  </div>
+</section>
 
-  <section class="row" id="bibtex">
-    <h2>BibTeX</h2>
-    <div class="body">
-      <div class="bib">
-        <button class="copy" type="button" id="copy">Copy</button>
+<section class="block" id="practice">
+  <div class="rail"><h2>In practice</h2><span class="mono">three recommendations</span></div>
+  <div class="body">
+    <div class="parts">
+      <div><h3>Compare with a sham</h3><p>The pneumothorax sham alone changed the scores of four models.</p></div>
+      <div><h3>Validate the readout</h3><p>The first answer token was biased, and one model mirrored the sides.</p></div>
+      <div><h3>Report the magnitude</h3><p><span class="var">P</span> alone can overstate patient separation; add <span class="var">μ</span>/<span class="var">σ</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cite">
+  <div class="rail"><h2>Cite</h2><span class="mono">BibTeX</span></div>
+  <div class="body">
 <pre id="bib">@inproceedings{koser2027nodule,
   author    = {Koser, Niklas and Kirscher, Tristan and
                Finck, Marten and Pirk, S{\"o}ren},
@@ -257,37 +298,31 @@
   year      = {2027},
   note      = {to appear}
 }</pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="row" id="acknowledgement">
-    <h2>Acknowledgement</h2>
-    <div class="body">
-      <p>
-        This work was supported by the IDIR-Project (Digital Implant Research), a cooperation financed by Kiel University, University Hospital Schleswig-Holstein and Helmholtz Zentrum Hereon.
-      </p>
-    </div>
-  </section>
-
+    <button class="chip copy" type="button" id="copy">Copy BibTeX</button>
+  </div>
+</section>
 </main>
 
-<footer class="wrap">
-  <div class="inner">
-    © 2026 The authors · Visual Computing and Artificial Intelligence, Kiel University
-  </div>
+<footer>
+  <p>This work was supported by the IDIR-Project (Digital Implant Research), a cooperation financed by Kiel University, University Hospital Schleswig-Holstein and Helmholtz Zentrum Hereon.</p>
+  <p>© 2026 The authors · Visual Computing and Artificial Intelligence, Kiel University</p>
 </footer>
+</div>
 
 <script src="static/viewer.js"></script>
 <script src="static/data.js"></script>
 <script src="static/charts.js"></script>
 <script>
   document.getElementById('copy').addEventListener('click', function () {
-    var btn = this, text = document.getElementById('bib').textContent;
-    navigator.clipboard.writeText(text).then(function () {
-      btn.textContent = 'Copied';
-      setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
-    });
+    var btn = this, pre = document.getElementById('bib');
+    function done(label) { btn.textContent = label; setTimeout(function () { btn.textContent = 'Copy BibTeX'; }, 2000); }
+    function select() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      done('Selected. Press Ctrl+C');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(function () { done('Copied'); }, select);
+    else select();
   });
 </script>
 </body>

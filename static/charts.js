@@ -98,7 +98,7 @@
 
   function buildTable(parent, caption, head, rows) {
     var t = h('table', null, null, parent);
-    if (caption) h('caption', null, caption, t).style.cssText = 'text-align:left;padding-bottom:.4rem;font-weight:600;color:var(--text)';
+    if (caption) h('caption', null, caption, t);
     var tr = h('tr', null, null, h('thead', null, null, t));
     head.forEach(function (c) { h('th', null, c, tr); });
     var tb = h('tbody', null, null, t);
@@ -114,17 +114,17 @@
   function nodules(root) {
     var ATT = { solid: 'Solid nodules, +20 HU', ggo_faint: 'Faint ground glass, −700 HU' };
     var att = 'solid', active = -1, hovered = null;
-    var grid = root.querySelector('.panels'), tableHost = root.querySelector('.table-host');
+    var grid = root.querySelector('.sm-grid'), tableHost = root.querySelector('.table-host');
     var tip = makeTip(root);
-    var XS = [3, 5, 8, 12, 20, 30], H = 156, M = { l: 30, r: 10, t: 8, b: 22 };
+    var XS = [3, 5, 8, 12, 20, 30], H = 160, M = { l: 36, r: 8, t: 8, b: 24 };
 
     legend(root.querySelector('.legend-host'), [
       ['p-line', 'Paired response P'], ['band', '95 % Wilson interval'], ['a-line', 'AUC'], ['ref', 'Chance (0.5)']
     ]);
 
     var panels = D.models.map(function (m) {
-      var p = h('div', 'panel', null, grid);
-      h('div', 'panel-title', m.name, p);
+      var p = h('div', 'sm', null, grid);
+      h('div', 'sm-title', m.name, p);
       var svg = el('svg', { tabindex: 0, role: 'img' }, p);
       var pn = { m: m, host: p, svg: svg };
       svg.addEventListener('pointermove', function (e) {
@@ -221,20 +221,19 @@
     var tip = makeTip(root);
     var REAL = [['square', 'lidc', 'LIDC-IDRI nodules'], ['triangle', 'ctrate', 'CT-RATE nodules'], ['diamond', 'eff', 'CT-RATE effusions']];
 
-    legend(root.querySelector('.legend-host'), [
-      ['p-dot', 'P with 95 % interval'], ['a-dot', 'AUC'], ['sham', 'Sham P'], ['ref', 'Chance (0.5)'], null,
-      ['square', REAL[0][2]], ['triangle', REAL[1][2]], ['diamond', REAL[2][2]]
-    ]);
+    var lh = root.querySelector('.legend-host');
+    legend(lh, [['p-dot', 'P with 95 % interval'], ['a-dot', 'AUC'], ['sham', 'Sham P'], ['ref', 'Chance (0.5)']]);
+    legend(lh, [['square', 'Real data: ' + REAL[0][2]], ['triangle', REAL[1][2]], ['diamond', REAL[2][2]]]);
 
     function draw() {
       var W = Math.max(host.clientWidth, 820), n = D.panels.length + 1;
-      var LW = 112, GAP = 22, TOP = 50, RH = 32, rows = D.models.length;
+      var LW = 106, GAP = 22, TOP = 50, RH = 32, rows = D.models.length;
       var PW = (W - LW - GAP * (n - 1) - 4) / n, BOT = TOP + rows * RH, HT = BOT + 26;
       host.replaceChildren();
       var svg = el('svg', { width: W, height: HT, viewBox: '0 0 ' + W + ' ' + HT, role: 'group',
         'aria-label': 'Paired response, AUC and sham response per model for four conditions, and AUC on real data.' }, host);
       var wash = el('rect', { 'class': 'rowwash', x: 0, width: W, height: RH, rx: 6, visibility: 'hidden' }, svg);
-      D.models.forEach(function (m, r) { text(svg, 'rowlab', LW - 14, TOP + r * RH + RH / 2 + 4, m.name, 'end'); });
+      D.models.forEach(function (m, r) { text(svg, 'rowlab', 0, TOP + r * RH + RH / 2 + 4, m.name); });
 
       function frame(i, t1, t2) {
         var x0 = LW + i * (PW + GAP);
@@ -244,7 +243,7 @@
         [0.25, 0.75, 1].forEach(function (v) { line(svg, 'grid', x(v), TOP - 4, x(v), BOT); });
         line(svg, 'ref', x(0.5), TOP - 4, x(0.5), BOT);
         line(svg, 'axis', x0, BOT, x0 + PW, BOT);
-        (PW >= 128 ? [0.25, 0.5, 0.75, 1] : [0.5, 1]).forEach(function (v) { text(svg, null, x(v), BOT + 17, v === 1 ? '1.0' : String(v), 'middle'); });
+        (PW >= 150 ? [0.25, 0.5, 0.75, 1] : [0.5, 1]).forEach(function (v) { text(svg, null, x(v), BOT + 17, v === 1 ? '1.0' : String(v), 'middle'); });
         return { x0: x0, x: x };
       }
       function hit(fr, r, label, head, tiprows) {
