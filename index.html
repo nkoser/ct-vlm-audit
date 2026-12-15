@@ -10,165 +10,9 @@
 <meta property="og:description" content="Paired Finding Insertion as a Label-free Audit. BVM 2027.">
 <meta property="og:image" content="https://nkoser.github.io/ct-vlm-audit/static/fig-examples.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light">
-<style>
-  :root {
-    --text: #111418;
-    --muted: #5b626b;
-    --rule: #d9dde2;
-    --rule-strong: #111418;
-    --link: #0072b2;            /* Okabe-Ito blue */
-    --measure: 46rem;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: #fff;
-    color: var(--text);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  main, header, footer { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-
-  /* ---------- header ---------- */
-  header { padding-top: 4.5rem; text-align: center; }
-  h1 {
-    margin: 0;
-    font-size: clamp(1.75rem, 4.6vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .subtitle {
-    margin: .6rem 0 0;
-    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
-    color: var(--muted);
-    text-wrap: balance;
-  }
-  .authors { margin: 1.9rem 0 0; font-size: 1.05rem; }
-  .authors span { white-space: nowrap; }
-  .authors span + span { margin-left: 1.1em; }
-  .affil { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
-  .affil sup, .authors sup { font-size: .7em; }
-  .venue { margin: 1.3rem 0 0; font-size: .95rem; }
-  .links { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
-  .links a {
-    padding: .4rem 1rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: 6px;
-    color: var(--text);
-    font-size: .95rem;
-    font-weight: 500;
-  }
-  .links a:hover { background: var(--text); color: #fff; text-decoration: none; }
-
-  /* ---------- sections ---------- */
-  section { margin-top: 3.5rem; }
-  h2 {
-    margin: 0 0 .9rem;
-    font-size: 1.35rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  h3 { margin: 2.4rem 0 .5rem; font-size: 1.05rem; font-weight: 600; }
-  h2 + h3 { margin-top: 1.2rem; }
-  p { margin: 0 0 1rem; }
-  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-  li { margin-bottom: .45rem; }
-
-  figure { margin: 1.4rem 0 0; }
-  figure img { display: block; width: 100%; height: auto; }
-  .scroll { overflow-x: auto; }
-  figcaption { margin-top: .7rem; font-size: .88rem; line-height: 1.5; color: var(--muted); }
-  .teaser { margin-top: 3rem; }
-  .wide { width: min(100vw - 2.5rem, 56rem); margin-left: 50%; transform: translateX(-50%); }
-
-  /* ---------- paired-audit schematic ---------- */
-  .triplet {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    column-gap: 0;
-    max-width: 34rem;
-    margin: 1.6rem auto 0;
-    text-align: center;
-    font-size: .9rem;
-  }
-  .triplet .cell { grid-column: span 2; padding: 0 .5rem; }
-  .triplet img { display: block; width: 100%; height: auto; border-radius: 4px; }
-  .triplet .label { margin-top: .5rem; font-weight: 500; }
-  .triplet .score { color: var(--muted); }
-  .triplet .bracket {
-    margin-top: .5rem;
-    height: .6rem;
-    border: 1px solid var(--text);
-    border-top: 0;
-  }
-  .triplet .b1 { grid-column: 2 / span 2; }
-  .triplet .b2 { grid-column: 4 / span 2; border-style: dashed; border-top: 0; }
-  .triplet .blabel { margin-top: .4rem; line-height: 1.35; font-size: .85rem; }
-  .triplet .bl1 { grid-column: 1 / span 3; padding: 0 .3rem; }
-  .triplet .bl2 { grid-column: 4 / span 3; padding: 0 .3rem; }
-  .var { font-style: italic; }
-  .eq { margin: 1.1rem 0; text-align: center; font-size: 1.05rem; overflow-x: auto; white-space: nowrap; }
-  dl { margin: 1.6rem 0 0; }
-  dt { font-weight: 600; }
-  dd { margin: 0 0 .9rem; }
-
-  /* ---------- table ---------- */
-  .tablewrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: .4rem .7rem .4rem 0; white-space: nowrap; }
-  th:last-child, td:last-child { padding-right: 0; }
-  thead th { font-weight: 600; vertical-align: bottom; }
-  thead th { border-bottom: 1.5px solid var(--rule-strong); line-height: 1.3; }
-  thead th.group { border-bottom: 1px solid var(--rule); padding-bottom: .25rem; }
-  tbody td { border-bottom: 1px solid var(--rule); }
-  tbody tr:last-child td { border-bottom: 1px solid var(--rule-strong); }
-  table { border-top: 1px solid var(--rule-strong); }
-  .none { color: var(--muted); }
-
-  /* ---------- bibtex ---------- */
-  .bib { position: relative; }
-  pre {
-    margin: 0;
-    padding: 1rem 1.1rem;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    overflow-x: auto;
-    font: .82rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  .copy {
-    position: absolute; top: .6rem; right: .2rem;
-    padding: .2rem .6rem;
-    border: 1px solid var(--rule); border-radius: 5px;
-    background: #fff; color: var(--muted);
-    font: inherit; font-size: .8rem; cursor: pointer;
-  }
-  .copy:hover { color: var(--text); border-color: var(--text); }
-
-  footer {
-    margin-top: 4rem; padding-top: 1.2rem; padding-bottom: 3rem;
-    font-size: .85rem; color: var(--muted);
-  }
-  footer .inner { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
-
-  @media (max-width: 540px) {
-    body { font-size: 16px; }
-    header { padding-top: 2.8rem; }
-    .authors span { display: inline-block; margin: 0 .5em !important; }
-    .triplet .cell { padding: 0 .25rem; }
-  }
-  @media (max-width: 700px) {
-    .scroll img { width: 40rem; max-width: none; }
-  }
-</style>
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/style.css">
 </head>
 <body>
 
@@ -185,26 +29,50 @@
   <p class="affil">
     <sup>1</sup>Visual Computing and Artificial Intelligence, Kiel University<br>
     <sup>2</sup>ICube Laboratory, CNRS UMR 7357, University of Strasbourg<br>
-    <sup>3</sup>CLCC Institut-Strauss, Strasbourg<br>
-    <sup>†</sup>Equal contribution
+    <sup>3</sup>CLCC Institut-Strauss, Strasbourg
   </p>
+  <p class="equal"><sup>†</sup>Niklas Koser and Tristan Kirscher contributed equally.</p>
   <p class="venue">German Conference on Medical Image Computing (BVM) 2027</p>
 
   <nav class="links" aria-label="Resources">
-    <a href="static/paper.pdf">Paper</a>
+    <a class="primary" href="static/paper.pdf">Paper</a>
     <!-- <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a> -->
     <!-- <a href="https://github.com/nkoser/BVM2027">Code</a> -->
     <a href="#bibtex">BibTeX</a>
   </nav>
+
+  <figure class="teaser wide">
+    <div class="examples">
+      <div class="ex-group" style="--n:5">
+        <p class="ex-title">Nodule<span>12 mm</span></p>
+        <div class="ex-row">
+          <div class="ex"><img src="static/crop-clean.png" width="153" height="153" alt="Lung crop without a finding."><span>clean</span></div>
+          <div class="ex"><img src="static/crop-nodule.png" width="153" height="153" alt="The same crop with a bright round nodule."><span>nodule</span></div>
+          <div class="ex"><img src="static/crop-sham.png" width="153" height="153" alt="The same crop with the sham edit; it looks like the clean crop."><span>sham</span></div>
+          <div class="ex"><img src="static/crop-delta-nodule.png" width="153" height="153" alt="Difference image of the nodule: a strong round signal."><span>Δ nodule</span></div>
+          <div class="ex"><img src="static/crop-delta-sham.png" width="153" height="153" alt="Difference image of the sham: only faint noise."><span>Δ sham</span></div>
+        </div>
+      </div>
+      <div class="ex-group" style="--n:2">
+        <p class="ex-title">Effusion<span>400 ml</span></p>
+        <div class="ex-row">
+          <div class="ex"><img src="static/crop-eff-clean.png" width="153" height="153" alt="Axial slice of the posterior left hemithorax without a finding."><span>clean</span></div>
+          <div class="ex"><img src="static/crop-effusion.png" width="153" height="153" alt="The same slice with a fluid crescent in the posterior left hemithorax."><span>effusion</span></div>
+        </div>
+      </div>
+      <div class="ex-group" style="--n:2">
+        <p class="ex-title">Pneumothorax<span>20 %</span></p>
+        <div class="ex-row">
+          <div class="ex"><img src="static/crop-ptx-clean.png" width="153" height="153" alt="Axial slice of the left lung without a finding."><span>clean</span></div>
+          <div class="ex"><img src="static/crop-ptx.png" width="153" height="153" alt="The same slice with an air collection anterior to the left lung, bounded by a thin pleural line."><span>pneumothorax</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>One background CT without a finding, with an inserted 12&nbsp;mm nodule and with its sham, their differences from the clean volume (±300&nbsp;HU), and with a 400&nbsp;ml effusion and a 20&nbsp;% pneumothorax.</figcaption>
+  </figure>
 </header>
 
 <main>
-
-  <figure class="teaser wide">
-    <div class="scroll" tabindex="0"><img src="static/fig-examples.png" width="1721" height="220"
-         alt="Seven panels: three crops of the same lung region, without finding, with a bright round nodule and with the sham edit that looks like the clean crop; two difference images in which only the nodule produces a strong signal; an axial slice with a fluid crescent in the posterior left hemithorax; and an axial slice with an air collection anterior to the left lung bounded by a thin pleural line."></div>
-    <figcaption>One background CT without a finding, with an inserted 12&nbsp;mm nodule and with its sham, their differences from the clean volume (±300&nbsp;HU), and with a 400&nbsp;ml effusion and a 20&nbsp;% pneumothorax.</figcaption>
-  </figure>
 
   <section id="abstract">
     <h2>Abstract</h2>
@@ -241,19 +109,19 @@
       <div class="blabel bl2">lesion above sham?</div>
     </div>
 
-    <dl>
-      <dt>Paired response <span class="var">P</span></dt>
-      <dd>Share of backgrounds in which the inserted finding raises the score (Δ<span class="var">s</span>&nbsp;&gt;&nbsp;0). A response counts as finding-specific only if the lesion also scores higher than its sham.</dd>
-      <dt>AUC</dt>
-      <dd>Separation of CTs with and without the finding across patients.</dd>
-      <dt>Why they differ</dt>
-      <dd>
-        With mean shift <span class="var">μ</span> and between-patient standard deviation <span class="var">σ</span> of the clean scores,
-        <div class="eq">AUC ≈ Φ( <span class="var">μ</span> / (<span class="var">σ</span>√2) )</div>
-        A small but uniform shift therefore yields a high <span class="var">P</span> together with a low AUC.
-      </dd>
-    </dl>
+    <div class="defs">
+      <div><strong>Paired response <span class="var">P</span></strong>Share of backgrounds in which the inserted finding raises the score (Δ<span class="var">s</span>&nbsp;&gt;&nbsp;0).</div>
+      <div><strong>Sham control</strong>A response counts as finding-specific only if the lesion also scores higher than its sham.</div>
+      <div><strong>AUC</strong>Separation of CTs with and without the finding across patients.</div>
+    </div>
 
+    <p class="after-defs">
+      With mean shift <span class="var">μ</span> and between-patient standard deviation <span class="var">σ</span> of the clean scores,
+    </p>
+    <div class="eq">AUC ≈ Φ( <span class="var">μ</span> / (<span class="var">σ</span>√2) )</div>
+    <p>
+      so a small but uniform shift yields a high <span class="var">P</span> together with a low AUC.
+    </p>
     <p>
       Synthetic nodules, effusions and pneumothoraces are inserted into 55 TotalSegmentator CTs.
       For validation, 30 real LIDC-IDRI nodules are transplanted into the same CTs, and nodules are removed from real LIDC-IDRI and CT-RATE scans.
@@ -269,10 +137,19 @@
       NV-Reason-CT responded from 5&nbsp;mm on.
       MedGemma&nbsp;1.5 and Qwen3-VL raised their score for 94 and 91&nbsp;% of the 20&nbsp;mm nodules, with AUCs of 0.72 and 0.76.
     </p>
-    <figure class="wide">
-      <div class="scroll" tabindex="0"><img src="static/fig-nodules.svg" width="663" height="208"
-           alt="Seven line-plot panels versus nodule diameter. M3D-LaMed with Phi-3 and with Llama-2, Med3DVLM and CT-CHAT stay near 0.5 for both measures. NV-Reason-CT reaches a paired response of 1.0 and an AUC of 0.93 at 12 millimeters and declines at 30 millimeters. MedGemma and Qwen3-VL reach paired responses above 0.9 at 20 millimeters while their AUCs rise only to about 0.7 to 0.8; Qwen3-VL also responds to faint ground glass at 20 and 30 millimeters."></div>
-      <figcaption>Paired response <span class="var">P</span> (solid, 95&nbsp;% Wilson band), observed AUC (dashed) and AUC from the Gaussian approximation (circles) over nodule diameter, for faint ground glass and solid nodules.</figcaption>
+    <figure class="chart wide" id="chart-nodules">
+      <div class="chart-head js-only">
+        <div class="legend-host"></div>
+        <div class="seg" role="radiogroup" aria-label="Nodule attenuation">
+          <label><input type="radio" name="att" value="solid" checked><span>Solid, +20 HU</span></label>
+          <label><input type="radio" name="att" value="ggo_faint"><span>Faint ground glass, −700 HU</span></label>
+        </div>
+      </div>
+      <div class="panels js-only"></div>
+      <div class="axis-host js-only"></div>
+      <noscript><img src="static/fig-nodules.svg" width="663" height="208" style="background:#fff;border-radius:8px" alt="Seven line-plot panels of paired response and AUC versus nodule diameter, one per model."></noscript>
+      <figcaption>Paired response <span class="var">P</span> and observed AUC over nodule diameter for each model. Hover or use the arrow keys to read values.</figcaption>
+      <details class="data js-only"><summary>Show data</summary><div class="tablewrap table-host"></div></details>
     </figure>
 
     <h3>All findings</h3>
@@ -281,10 +158,12 @@
       All models scored effusions higher than their shams.
       For pneumothoraces, the sham alone changed the scores of four models, and only NV-Reason-CT and Qwen3-VL exceeded it at every size.
     </p>
-    <figure class="wide">
-      <div class="scroll" tabindex="0"><img src="static/fig-summary.svg" width="693" height="178"
-           alt="Five dumbbell panels with one row per model. For synthetic 20 millimeter nodules and for transplanted LIDC-IDRI nodules, M3D-LaMed variants, Med3DVLM and CT-CHAT have paired responses and AUCs near 0.5; NV-Reason-CT has both near 0.9 and 0.8; MedGemma and Qwen3-VL have higher paired responses than AUCs, lower for the transplanted nodules. For effusions, all models have high paired responses, while the AUCs of the M3D variants, Med3DVLM and CT-CHAT stay between 0.54 and 0.67. For pneumothorax, only NV-Reason-CT and Qwen3-VL lie clearly above their sham ticks. Real data: NV-Reason-CT is highest throughout; CT-CHAT separates CT-RATE nodules better than LIDC nodules; all models separate real effusions."></div>
-      <figcaption>(a–d) <span class="var">P</span> (95&nbsp;% Wilson interval), AUC and the sham’s <span class="var">P</span> for 20&nbsp;mm solid and transplanted LIDC-IDRI nodules, 400&nbsp;ml effusions and 10&nbsp;% pneumothoraces (PTX); (e) AUC on real data.</figcaption>
+    <figure class="chart wide" id="chart-findings">
+      <div class="chart-head js-only"><div class="legend-host"></div></div>
+      <div class="scroll js-only" tabindex="-1"><div class="plot"></div></div>
+      <noscript><img src="static/fig-summary.svg" width="693" height="178" style="background:#fff;border-radius:8px" alt="Five dumbbell panels with paired response, AUC and sham response per model."></noscript>
+      <figcaption>Paired response <span class="var">P</span>, AUC and the sham’s <span class="var">P</span> for 20&nbsp;mm solid nodules, transplanted LIDC-IDRI nodules, 400&nbsp;ml effusions and 10&nbsp;% pneumothoraces, and the AUC on real data.</figcaption>
+      <details class="data js-only"><summary>Show data</summary><div class="tablewrap table-host"></div></details>
     </figure>
 
     <h3>Nodule removal</h3>
@@ -293,50 +172,49 @@
       Removing the nodules changed neither its scores nor its AUC, whereas the AUCs of NV-Reason-CT and MedGemma&nbsp;1.5 dropped.
     </p>
     <figure>
-    <div class="tablewrap" tabindex="0">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2">Model</th>
-            <th colspan="2" class="group">Smallest nodule</th>
-            <th rowspan="2">Trans-<br>plants</th>
-            <th rowspan="2">Smallest<br>effusion</th>
-            <th rowspan="2">PTX<br>sizes</th>
-            <th colspan="2" class="group">AUC before → after removal</th>
-          </tr>
-          <tr>
-            <th>solid</th><th>faint</th>
-            <th>CT-RATE</th><th>LIDC-IDRI</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>M3D-LaMed</td><td class="none">–</td><td class="none">–</td><td>1/30</td><td>400 ml</td><td>1/4</td><td>0.57 → 0.56</td><td>0.44 → 0.43</td></tr>
-          <tr><td>M3D-LaMed L2</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>400 ml</td><td>0/4</td><td>0.48 → 0.49</td><td>0.56 → 0.57</td></tr>
-          <tr><td>Med3DVLM</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>150 ml</td><td>3/4</td><td>0.56 → 0.56</td><td>0.57 → 0.56</td></tr>
-          <tr><td>CT-CHAT</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>50 ml</td><td>0/4</td><td>0.71 → 0.71</td><td>0.65 → 0.65</td></tr>
-          <tr><td>NV-Reason-CT</td><td>5 mm</td><td class="none">–</td><td>27/30</td><td>50 ml</td><td>4/4</td><td>0.93 → 0.82</td><td>0.88 → 0.60</td></tr>
-          <tr><td>MedGemma 1.5</td><td>12 mm</td><td class="none">–</td><td>17/30</td><td>50 ml</td><td>0/4</td><td>0.76 → 0.70</td><td>0.71 → 0.60</td></tr>
-          <tr><td>Qwen3-VL</td><td>12 mm</td><td>20 mm</td><td>14/30</td><td>400 ml</td><td>4/4</td><td>0.56 → 0.56</td><td>0.59 → 0.51</td></tr>
-        
-        </tbody>
-      </table>
-    </div>
-        <figcaption>
-          Finding-specific responses, i.e. responses consistently above both the clean CT and the sham.
-          Smallest synthetic nodule (solid at +20&nbsp;HU, faint ground glass at −700&nbsp;HU) and smallest effusion with such a response (– none up to 30&nbsp;mm); faint ground glass was compared with the clean CT only.
-          Responsive transplanted nodules (of 30) and pneumothorax sizes (of 4).
-          AUC of real positive against negative scans before → after nodule removal.
-    </figcaption>
+      <div class="tablewrap" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">Model</th>
+              <th colspan="2" class="group">Smallest nodule</th>
+              <th rowspan="2">Trans-<br>plants</th>
+              <th rowspan="2">Smallest<br>effusion</th>
+              <th rowspan="2">PTX<br>sizes</th>
+              <th colspan="2" class="group">AUC before → after removal</th>
+            </tr>
+            <tr>
+              <th>solid</th><th>faint</th>
+              <th>CT-RATE</th><th>LIDC-IDRI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>M3D-LaMed</td><td class="none">–</td><td class="none">–</td><td>1/30</td><td>400 ml</td><td>1/4</td><td>0.57 → 0.56</td><td>0.44 → 0.43</td></tr>
+            <tr><td>M3D-LaMed L2</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>400 ml</td><td>0/4</td><td>0.48 → 0.49</td><td>0.56 → 0.57</td></tr>
+            <tr><td>Med3DVLM</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>150 ml</td><td>3/4</td><td>0.56 → 0.56</td><td>0.57 → 0.56</td></tr>
+            <tr><td>CT-CHAT</td><td class="none">–</td><td class="none">–</td><td>0/30</td><td>50 ml</td><td>0/4</td><td>0.71 → 0.71</td><td>0.65 → 0.65</td></tr>
+            <tr><td>NV-Reason-CT</td><td>5 mm</td><td class="none">–</td><td>27/30</td><td>50 ml</td><td>4/4</td><td>0.93 → 0.82</td><td>0.88 → 0.60</td></tr>
+            <tr><td>MedGemma 1.5</td><td>12 mm</td><td class="none">–</td><td>17/30</td><td>50 ml</td><td>0/4</td><td>0.76 → 0.70</td><td>0.71 → 0.60</td></tr>
+            <tr><td>Qwen3-VL</td><td>12 mm</td><td>20 mm</td><td>14/30</td><td>400 ml</td><td>4/4</td><td>0.56 → 0.56</td><td>0.59 → 0.51</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>
+        Finding-specific responses, i.e. responses consistently above both the clean CT and the sham.
+        Smallest synthetic nodule (solid at +20&nbsp;HU, faint ground glass at −700&nbsp;HU) and smallest effusion with such a response (– none up to 30&nbsp;mm); faint ground glass was compared with the clean CT only.
+        Responsive transplanted nodules (of 30) and pneumothorax sizes (of 4).
+        AUC of real positive against negative scans before → after nodule removal.
+      </figcaption>
     </figure>
   </section>
 
   <section id="recommendations">
     <h2>Recommendations</h2>
-    <ul>
-      <li>Compare responses with a sham edit: the pneumothorax sham alone changed the scores of four models.</li>
-      <li>Validate the readout position and the side convention: the first answer token was biased, and one model mirrored the sides.</li>
-      <li>Report the magnitude <span class="var">μ</span>/<span class="var">σ</span> next to <span class="var">P</span>, which alone can overstate patient separation.</li>
-    </ul>
+    <ol class="recs">
+      <li><strong>Compare with a sham</strong>The pneumothorax sham alone changed the scores of four models.</li>
+      <li><strong>Validate the readout</strong>The first answer token was biased, and one model mirrored the sides.</li>
+      <li><strong>Report the magnitude</strong><span class="var">P</span> alone can overstate patient separation; add <span class="var">μ</span>/<span class="var">σ</span>.</li>
+    </ol>
   </section>
 
   <section id="bibtex">
@@ -372,6 +250,8 @@
   </div>
 </footer>
 
+<script src="static/data.js"></script>
+<script src="static/charts.js"></script>
 <script>
   document.getElementById('copy').addEventListener('click', function () {
     var btn = this, text = document.getElementById('bib').textContent;
